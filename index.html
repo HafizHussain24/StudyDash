@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="ph ph-graduation-cap"></i>
+                    <span class="logo-text">StudyDash</span>
+                </div>
+                <button class="sidebar-toggle-btn" id="sidebarToggle">
+                    <i class="ph ph-caret-left"></i>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-target="dashboard">
+                    <i class="ph ph-squares-four"></i>
+                    <span class="nav-text">Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-target="notes">
+                    <i class="ph ph-notebook"></i>
+                    <span class="nav-text">Notes</span>
+                </a>
+                <a href="#" class="nav-item" data-target="tasks">
+                    <i class="ph ph-check-square"></i>
+                    <span class="nav-text">Tasks</span>
+                </a>
+                <a href="#" class="nav-item" data-target="schedule">
+                    <i class="ph ph-calendar"></i>
+                    <span class="nav-text">Schedule</span>
+                </a>
+                <a href="#" class="nav-item" data-target="progress">
+                    <i class="ph ph-chart-bar"></i>
+                    <span class="nav-text">Progress</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="#" class="nav-item" data-target="settings">
+                    <i class="ph ph-gear"></i>
+                    <span class="nav-text">Settings</span>
+                </a>
+            </div>
+        </aside>
+
+        <div class="main-wrapper">
+            <!-- Top Navbar -->
+            <nav class="top-navbar">
+                <div class="navbar-left">
+                    <button class="menu-btn" id="mobileMenuBtn">
+                        <i class="ph ph-list"></i>
+                    </button>
+                    <div class="search-bar">
+                        <i class="ph ph-magnifying-glass"></i>
+                        <input type="text" placeholder="Search notes, tasks...">
+                    </div>
+                </div>
+
+                <div class="navbar-right">
+                    <button class="icon-btn notification-btn">
+                        <i class="ph ph-bell"></i>
+                        <span class="notification-dot"></span>
+                    </button>
+                    <div class="user-profile" id="userProfile">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" alt="User Avatar"
+                            class="avatar">
+                        <div class="dropdown-menu" id="profileDropdown">
+                            <a href="#"><i class="ph ph-user"></i> Profile</a>
+                            <a href="#"><i class="ph ph-gear"></i> Settings</a>
+                            <a href="#" class="danger"><i class="ph ph-sign-out"></i> Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <main class="content-area">
+                <!-- Dashboard View -->
+                <div id="dashboard" class="view-section active">
+                    <!-- Welcome Section -->
+                    <section class="welcome-section">
+                        <h1>Welcome back, Student</h1>
+                        <p class="subtitle">Here's your study overview</p>
+                    </section>
+
+                    <!-- Stats Grid -->
+                    <section class="stats-grid">
+                        <div class="stat-card">
+                            <div class="icon-box blue">
+                                <i class="ph ph-notebook"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-value">24</span>
+                                <span class="stat-label">Total Notes</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="icon-box green">
+                                <i class="ph ph-check-circle"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-value">12</span>
+                                <span class="stat-label">Tasks Done</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="icon-box orange">
+                                <i class="ph ph-clock"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-value">5</span>
+                                <span class="stat-label">Pending</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="icon-box purple">
+                                <i class="ph ph-fire"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-value">7 Days</span>
+                                <span class="stat-label">Study Streak</span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Two Column Layout -->
+                    <section class="content-grid">
+                        <!-- Recent Notes -->
+                        <div class="card recent-notes">
+                            <div class="card-header">
+                                <h2>Recent Notes</h2>
+                                <button class="icon-btn-sm"><i class="ph ph-dots-three"></i></button>
+                            </div>
+                            <div class="list-container">
+                                <div class="list-item">
+                                    <div class="item-icon file">
+                                        <i class="ph ph-file-text"></i>
+                                    </div>
+                                    <div class="item-details">
+                                        <h3>Calculus II - Integration</h3>
+                                        <span class="item-date">Today, 10:30 AM</span>
+                                    </div>
+                                </div>
+                                <div class="list-item">
+                                    <div class="item-icon file">
+                                        <i class="ph ph-file-text"></i>
+                                    </div>
+                                    <div class="item-details">
+                                        <h3>Physics: Thermodynamics</h3>
+                                        <span class="item-date">Yesterday, 2:15 PM</span>
+                                    </div>
+                                </div>
+                                <div class="list-item">
+                                    <div class="item-icon file">
+                                        <i class="ph ph-file-text"></i>
+                                    </div>
+                                    <div class="item-details">
+                                        <h3>History Essay Draft</h3>
+                                        <span class="item-date">Oct 24, 2023</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Upcoming Tasks -->
+                        <div class="card upcoming-tasks">
+                            <div class="card-header">
+                                <h2>Upcoming Tasks</h2>
+                                <button class="add-btn"><i class="ph ph-plus"></i></button>
+                            </div>
+                            <div class="list-container">
+                                <div class="list-item task">
+                                    <div class="checkbox"></div>
+                                    <div class="item-details">
+                                        <h3>Complete Math Assignment</h3>
+                                        <span class="item-date urgent">Due Tomorrow</span>
+                                    </div>
+                                </div>
+                                <div class="list-item task">
+                                    <div class="checkbox"></div>
+                                    <div class="item-details">
+                                        <h3>Read Chapter 4: Genetics</h3>
+                                        <span class="item-date">Due Friday</span>
+                                    </div>
+                                </div>
+                                <div class="list-item task">
+                                    <div class="checkbox"></div>
+                                    <div class="item-details">
+                                        <h3>Design Project Mockups</h3>
+                                        <span class="item-date">Due Next Week</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Progress Section -->
+                    <section class="progress-section">
+                        <div class="card">
+                            <div class="card-header">
+                                <h2>Subject Progress</h2>
+                            </div>
+                            <div class="progress-grid">
+                                <div class="progress-item">
+                                    <div class="progress-info">
+                                        <span class="subject-name">Mathematics</span>
+                                        <span class="percentage">75%</span>
+                                    </div>
+                                    <div class="progress-bar-bg">
+                                        <div class="progress-bar" style="width: 75%; background-color: #2563eb;"></div>
+                                    </div>
+                                </div>
+                                <div class="progress-item">
+                                    <div class="progress-info">
+                                        <span class="subject-name">Science</span>
+                                        <span class="percentage">60%</span>
+                                    </div>
+                                    <div class="progress-bar-bg">
+                                        <div class="progress-bar" style="width: 60%; background-color: #10b981;"></div>
+                                    </div>
+                                </div>
+                                <div class="progress-item">
+                                    <div class="progress-info">
+                                        <span class="subject-name">Programming</span>
+                                        <span class="percentage">90%</span>
+                                    </div>
+                                    <div class="progress-bar-bg">
+                                        <div class="progress-bar" style="width: 90%; background-color: #8b5cf6;"></div>
+                                    </div>
+                                </div>
+                                <div class="progress-item">
+                                    <div class="progress-info">
+                                        <span class="subject-name">English</span>
+                                        <span class="percentage">45%</span>
+                                    </div>
+                                    <div class="progress-bar-bg">
+                                        <div class="progress-bar" style="width: 45%; background-color: #f59e0b;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Notes View -->
+                <div id="notes" class="view-section">
+                    <div class="section-header">
+                        <h1>My Notes</h1>
+                        <button class="primary-btn"><i class="ph ph-plus"></i> New Note</button>
+                    </div>
+                    <div class="notes-grid">
+                        <!-- Mock Note 1 -->
+                        <div class="note-card">
+                            <div class="note-header">
+                                <span class="tag science">Science</span>
+                                <button class="icon-btn-sm"><i class="ph ph-dots-three"></i></button>
+                            </div>
+                            <h3>Biology: Cell Structure</h3>
+                            <p class="note-preview">Mitochondria is the powerhouse of the cell. Key components include
+                                nucleus, cytoplasm...</p>
+                            <span class="note-date">Edited 2 hours ago</span>
+                        </div>
+                        <!-- Mock Note 2 -->
+                        <div class="note-card">
+                            <div class="note-header">
+                                <span class="tag math">Math</span>
+                                <button class="icon-btn-sm"><i class="ph ph-dots-three"></i></button>
+                            </div>
+                            <h3>Calculus: Derivatives</h3>
+                            <p class="note-preview">Chain rule is essential for composite functions. d/dx[f(g(x))] =
+                                f'(g(x)) * g'(x)...</p>
+                            <span class="note-date">Edited yesterday</span>
+                        </div>
+                        <!-- Mock Note 3 -->
+                        <div class="note-card">
+                            <div class="note-header">
+                                <span class="tag history">History</span>
+                                <button class="icon-btn-sm"><i class="ph ph-dots-three"></i></button>
+                            </div>
+                            <h3>World War II Timeline</h3>
+                            <p class="note-preview">1939: Invasion of Poland. 1941: Pearl Harbor. 1944: D-Day
+                                landings...</p>
+                            <span class="note-date">Edited 3 days ago</span>
+                        </div>
+                        <!-- Mock Note 4 -->
+                        <div class="note-card">
+                            <div class="note-header">
+                                <span class="tag coding">Coding</span>
+                                <button class="icon-btn-sm"><i class="ph ph-dots-three"></i></button>
+                            </div>
+                            <h3>React Hooks Cheatsheet</h3>
+                            <p class="note-preview">useEffect: side effects. useState: state management. useRef: dom
+                                access...</p>
+                            <span class="note-date">Edited 1 week ago</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tasks View -->
+                <div id="tasks" class="view-section">
+                    <div class="section-header">
+                        <h1>Task Board</h1>
+                        <button class="primary-btn"><i class="ph ph-plus"></i> New Task</button>
+                    </div>
+                    <div class="kanban-board">
+                        <div class="kanban-column">
+                            <div class="column-header">
+                                <span class="status-dot todo"></span>
+                                <h3>To Do</h3>
+                                <span class="count">3</span>
+                            </div>
+                            <div class="task-card">
+                                <span class="tag math">Math</span>
+                                <h4>Algebra Worksheet</h4>
+                                <div class="task-meta">
+                                    <span><i class="ph ph-calendar"></i> Tomorrow</span>
+                                </div>
+                            </div>
+                            <div class="task-card">
+                                <span class="tag coding">Coding</span>
+                                <h4>Fix Navigation Bug</h4>
+                                <div class="task-meta">
+                                    <span><i class="ph ph-calendar"></i> Nov 12</span>
+                                </div>
+                            </div>
+                            <div class="task-card">
+                                <span class="tag english">English</span>
+                                <h4>Read "Hamlet" Act 1</h4>
+                                <div class="task-meta">
+                                    <span><i class="ph ph-calendar"></i> Nov 15</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="kanban-column">
+                            <div class="column-header">
+                                <span class="status-dot progress"></span>
+                                <h3>In Progress</h3>
+                                <span class="count">2</span>
+                            </div>
+                            <div class="task-card">
+                                <span class="tag science">Science</span>
+                                <h4>Lab Report: Titration</h4>
+                                <div class="task-meta">
+                                    <span><i class="ph ph-calendar"></i> Today</span>
+                                </div>
+                            </div>
+                            <div class="task-card">
+                                <span class="tag history">History</span>
+                                <h4>Research Paper Outline</h4>
+                                <div class="task-meta">
+                                    <span><i class="ph ph-calendar"></i> Nov 10</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="kanban-column">
+                            <div class="column-header">
+                                <span class="status-dot done"></span>
+                                <h3>Done</h3>
+                                <span class="count">4</span>
+                            </div>
+                            <div class="task-card completed">
+                                <span class="tag coding">Coding</span>
+                                <h4>Setup Project Repo</h4>
+                                <div class="task-meta">
+                                    <span><i class="ph ph-check"></i> Done</span>
+                                </div>
+                            </div>
+                            <div class="task-card completed">
+                                <span class="tag math">Math</span>
+                                <h4>Calculus Quiz</h4>
+                                <div class="task-meta">
+                                    <span><i class="ph ph-check"></i> Done</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Schedule View -->
+                <div id="schedule" class="view-section">
+                    <div class="section-header">
+                        <h1>Weekly Schedule</h1>
+                        <div class="date-controls">
+                            <button class="icon-btn-sm"><i class="ph ph-caret-left"></i></button>
+                            <span>Nov 06 - Nov 12</span>
+                            <button class="icon-btn-sm"><i class="ph ph-caret-right"></i></button>
+                        </div>
+                    </div>
+                    <div class="schedule-grid">
+                        <div class="schedule-day">
+                            <h3>Mon</h3>
+                            <div class="class-card">
+                                <span class="time">09:00 AM</span>
+                                <h4>Mathematics</h4>
+                                <span class="location">Room 101</span>
+                            </div>
+                            <div class="class-card">
+                                <span class="time">11:00 AM</span>
+                                <h4>Physics</h4>
+                                <span class="location">Lab 3</span>
+                            </div>
+                        </div>
+                        <div class="schedule-day">
+                            <h3>Tue</h3>
+                            <div class="class-card">
+                                <span class="time">10:00 AM</span>
+                                <h4>English Lit</h4>
+                                <span class="location">Room 204</span>
+                            </div>
+                        </div>
+                        <div class="schedule-day active">
+                            <h3>Wed</h3>
+                            <div class="class-card">
+                                <span class="time">09:00 AM</span>
+                                <h4>Mathematics</h4>
+                                <span class="location">Room 101</span>
+                            </div>
+                            <div class="class-card">
+                                <span class="time">01:00 PM</span>
+                                <h4>Computer Science</h4>
+                                <span class="location">Lab 1</span>
+                            </div>
+                        </div>
+                        <div class="schedule-day">
+                            <h3>Thu</h3>
+                            <div class="class-card">
+                                <span class="time">11:00 AM</span>
+                                <h4>Physics</h4>
+                                <span class="location">Lab 3</span>
+                            </div>
+                            <div class="class-card">
+                                <span class="time">02:00 PM</span>
+                                <h4>History</h4>
+                                <span class="location">Room 105</span>
+                            </div>
+                        </div>
+                        <div class="schedule-day">
+                            <h3>Fri</h3>
+                            <div class="class-card">
+                                <span class="time">09:00 AM</span>
+                                <h4>Mathematics</h4>
+                                <span class="location">Room 101</span>
+                            </div>
+                            <div class="class-card">
+                                <span class="time">01:00 PM</span>
+                                <h4>Computer Science</h4>
+                                <span class="location">Lab 1</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Progress View (Placeholder same as dashboard logic but expanded) -->
+                <div id="progress" class="view-section">
+                    <div class="section-header">
+                        <h1>Detailed Progress</h1>
+                    </div>
+                    <div class="card">
+                        <div class="list-container">
+                            <div class="list-item">
+                                <div class="item-details">
+                                    <h3>Detailed progress analytics check back later!</h3>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings View -->
+                <div id="settings" class="view-section">
+                    <div class="section-header">
+                        <h1>Settings</h1>
+                    </div>
+                    <div class="settings-container">
+                        <div class="card">
+                            <div class="card-header">
+                                <h2>Profile Information</h2>
+                            </div>
+                            <div style="padding: 1.5rem;">
+                                <div class="form-group">
+                                    <label>Display Name</label>
+                                    <input type="text" value="Student User" class="form-input">
+                                </div>
+                                <div class="form-group">
+                                    <label>Email</label>
+                                    <input type="email" value="student@example.com" class="form-input">
+                                </div>
+                                <div class="form-group">
+                                    <label>Theme</label>
+                                    <select id="themeSelect" class="form-input">
+                                        <option value="light">Light Mode</option>
+                                        <option value="dark">Dark Mode</option>
+                                    </select>
+                                </div>
+                                <button class="primary-btn">Save Changes</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Footer -->
+            <footer class="app-footer">
+                <div class="footer-content">
+                    <div class="footer-left">
+                        <div class="footer-logo">
+                            <i class="ph ph-graduation-cap"></i>
+                            <span>StudyDash</span>
+                        </div>
+                        <p class="footer-desc">Your personal study productivity hub.</p>
+                    </div>
+
+                    <div class="footer-center">
+                        <p class="motivation-quote">"Focus. Learn. Grow."</p>
+                    </div>
+
+                    <div class="footer-right">
+                        <p>Built by <strong>Hafiz Hussain</strong></p>
+                        <div class="footer-meta">
+                            <span>&copy; 2026</span>
+                            <span class="version-badge">v1.0.0</span>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+
+        </div>
+    </div>
+    <!-- Modals -->
+    <div class="modal-overlay" id="noteModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>New Note</h2>
+                <button class="close-modal"><i class="ph ph-x"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="noteForm">
+                    <input type="hidden" id="noteId">
+                    <div class="form-group">
+                        <label>Title</label>
+                        <input type="text" id="noteTitle" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Subject</label>
+                        <select id="noteSubject" class="form-input">
+                            <option value="Science">Science</option>
+                            <option value="Math">Math</option>
+                            <option value="History">History</option>
+                            <option value="Computing">Computing</option>
+                            <option value="English">English</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Content</label>
+                        <textarea id="noteContent" class="form-input" rows="5" required></textarea>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="secondary-btn close-modal-btn">Cancel</button>
+                        <button type="submit" class="primary-btn">Save Note</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="taskModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>New Task</h2>
+                <button class="close-modal"><i class="ph ph-x"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="taskForm">
+                    <input type="hidden" id="taskId">
+                    <div class="form-group">
+                        <label>Title</label>
+                        <input type="text" id="taskTitle" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Subject</label>
+                        <select id="taskSubject" class="form-input">
+                            <option value="Science">Science</option>
+                            <option value="Math">Math</option>
+                            <option value="History">History</option>
+                            <option value="Computing">Computing</option>
+                            <option value="English">English</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Due Date</label>
+                        <input type="date" id="taskDate" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label>Status</label>
+                        <select id="taskStatus" class="form-input">
+                            <option value="todo">To Do</option>
+                            <option value="progress">In Progress</option>
+                            <option value="done">Done</option>
+                        </select>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="secondary-btn close-modal-btn">Cancel</button>
+                        <button type="submit" class="primary-btn">Save Task</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
